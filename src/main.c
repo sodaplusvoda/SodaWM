@@ -49,10 +49,6 @@ int main(void)
         DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
     XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("t")), Mod4Mask,
 	DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
-    XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("F")), Mod4Mask,
-        DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
-    XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("f")), Mod4Mask,
-	DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
     XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("space")), Mod4Mask,
         DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
     XGrabButton(dpy, 1, Mod4Mask, DefaultRootWindow(dpy), True,
@@ -76,9 +72,6 @@ int main(void)
 	    else if(keysym == XStringToKeysym("t") || keysym == XStringToKeysym("T")) {
 	        system("kitty &");
 		printf("Terminal\n");
-	    }
-	    else if(keysym == XStringToKeysym("f") || keysym == XStringToKeysym("F")) {
-	        XResizeWindow(dpy, start.subwindow, width, height);
 	    }
 	    else if(keysym == XStringToKeysym("space")) {
 	        system("rofi -show drun &");
