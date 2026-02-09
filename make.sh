@@ -1,0 +1,1 @@
+gcc src/main.c -o sodawm -lX11
