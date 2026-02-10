@@ -43,11 +43,17 @@ int main(void)
 
     XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("F1")), Mod4Mask,
             DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
+    XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("F2")), Mod4Mask,
+            DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
     XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("Escape")), Mod4Mask,
         DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
     XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("T")), Mod4Mask,
         DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
     XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("t")), Mod4Mask,
+	DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
+    XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("F")), Mod4Mask,
+        DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
+    XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("f")), Mod4Mask,
 	DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
     XGrabKey(dpy, XKeysymToKeycode(dpy, XStringToKeysym("space")), Mod4Mask,
         DefaultRootWindow(dpy), True, GrabModeAsync, GrabModeAsync);
@@ -62,18 +68,19 @@ int main(void)
         XNextEvent(dpy, &ev);
 	if (ev.type == KeyPress) {
 	    KeySym keysym = XLookupKeysym(&ev.xkey, 0);
-	    if (keysym == XStringToKeysym("F1")) {
+	    if (keysym == XStringToKeysym("F1") && ev.xkey.subwindow != None) {
                 XRaiseWindow(dpy, ev.xkey.subwindow);
-            } 
-	    else if (keysym == XStringToKeysym("Escape")) {
+            } else if (keysym == XStringToKeysym("F2") && ev.xkey.subwindow != None) {
+		XLowerWindow(dpy, ev.xkey.subwindow);
+	    } else if (keysym == XStringToKeysym("Escape") && ev.xkey.subwindow != None) {
 	        XKillClient(dpy, ev.xkey.subwindow);
 		printf("Esc\n");
-	    }
-	    else if(keysym == XStringToKeysym("t") || keysym == XStringToKeysym("T")) {
+	    } else if((keysym == XStringToKeysym("f") || keysym == XStringToKeysym("F")) && ev.xkey.subwindow != None) {
+		XMoveResizeWindow(dpy, ev.xkey.subwindow, 0, 0, width, height);
+	    } else if(keysym == XStringToKeysym("t") || keysym == XStringToKeysym("T")) {
 	        system("kitty &");
 		printf("Terminal\n");
-	    }
-	    else if(keysym == XStringToKeysym("space")) {
+	    } else if(keysym == XStringToKeysym("space")) {
 	        system("rofi -show drun &");
 		printf("Rofi\n");
 	    }
